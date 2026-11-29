@@ -17,7 +17,7 @@ class ReservationController extends Controller
     {
         return view('reservations.index', [
             'tables' => CafeTable::query()->where('is_active', true)->orderBy('code')->get(),
-            'reservations' => $request->user()->reservations()->with('cafeTable')->latest('id')->paginate(10),
+            'reservations' => $request->user()->reservations()->with(['cafeTable', 'latestPayment'])->latest('id')->paginate(10),
         ]);
     }
 

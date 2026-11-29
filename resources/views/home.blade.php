@@ -16,6 +16,7 @@
                     @can('access-admin')
                         <a class="cafe-button cafe-button-primary" href="{{ route('admin.accounts.index') }}">Verifikasi akun</a>
                         <a class="cafe-button cafe-button-outline" href="{{ route('admin.reservations.index') }}">Verifikasi reservasi</a>
+                        <a class="cafe-button cafe-button-outline" href="{{ route('admin.payments.index') }}">Verifikasi pembayaran</a>
                     @elsecan('make-reservations')
                         <a class="cafe-button cafe-button-primary" href="{{ route('reservations.index') }}">Reservasi meja</a>
                     @else

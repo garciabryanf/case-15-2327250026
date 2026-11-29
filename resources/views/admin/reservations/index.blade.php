@@ -27,7 +27,7 @@
                             <x-reservation-time :starts-at="$reservation->starts_at" :ends-at="$reservation->ends_at" />
                         </div>
                         <div class="flex flex-wrap items-center gap-2 sm:justify-end">
-                            <x-reservation-status :status="$reservation->status" />
+                            <x-review-status :status="$reservation->status" />
 
                             @if ($reservation->status === \App\Models\Reservation::PENDING)
                                 <form class="decision-form" method="post" action="{{ route('admin.reservations.update', $reservation) }}"

@@ -72,7 +72,20 @@
                                 <p class="font-semibold">Meja {{ $reservation->cafeTable->code }} · {{ $reservation->party_size }} tamu</p>
                                 <x-reservation-time :starts-at="$reservation->starts_at" :ends-at="$reservation->ends_at" />
                             </div>
-                            <x-reservation-status :status="$reservation->status" />
+                            <x-review-status :status="$reservation->status" />
+
+                            @if ($reservation->status === \App\Models\Reservation::APPROVED)
+                                <div class="flex w-full flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                                    <a href="{{ route('reservations.payments.show', $reservation) }}">
+                                        {{ $reservation->latestPayment ? 'Lihat pembayaran' : 'Konfirmasi pembayaran' }}
+                                    </a>
+                                    @if ($reservation->latestPayment)
+                                        <span class="inline-flex items-center gap-2">
+                                            Pembayaran <x-review-status :status="$reservation->latestPayment->status" />
+                                        </span>
+                                    @endif
+                                </div>
+                            @endif
                         </li>
                     @endforeach
                 </ul>

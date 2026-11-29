@@ -7,13 +7,13 @@
 
 | | |
 |---|---|
-| Nama | [Nama lengkap] |
-| NPM | [NPM] |
+| Nama | [Garcia Bryan Farrel] |
+| NPM | [2327250026] |
 | Case | 15 — Reservasi Meja Kafe |
 
 ## Deskripsi Aplikasi
 
-Aplikasi web reservasi meja kafe untuk pelanggan dan admin. Pelanggan mendaftar, melihat status akun, dan menggunakan layanan reservasi setelah disetujui. Admin memeriksa pendaftaran pelanggan dan pengajuan reservasi.
+Aplikasi web reservasi meja kafe untuk pelanggan dan admin. Pelanggan mendaftar, melihat status akun, dan menggunakan layanan reservasi setelah disetujui. Pelanggan dapat mengirim bukti pembayaran untuk reservasi yang diterima. Admin memeriksa pendaftaran, reservasi, dan pembayaran.
 
 ## Fitur Utama
 
@@ -22,14 +22,14 @@ Aplikasi web reservasi meja kafe untuk pelanggan dan admin. Pelanggan mendaftar,
 - [x] Login
 - [x] Reservasi meja
 - [x] Melihat status reservasi
-- [ ] Konfirmasi pembayaran
+- [x] Konfirmasi pembayaran
 - [ ] Melihat pengumuman
 
 **Admin**
 - [x] Login
 - [x] Verifikasi pendaftaran akun (terima/tolak)
 - [x] Verifikasi reservasi (terima/tolak)
-- [ ] Verifikasi pembayaran (terima/tolak)
+- [x] Verifikasi pembayaran (terima/tolak)
 - [ ] Kelola pengumuman (tambah, ubah, hapus)
 
 ## Spesifikasi Teknis
@@ -39,6 +39,7 @@ Aplikasi web reservasi meja kafe untuk pelanggan dan admin. Pelanggan mendaftar,
 | PHP | 8.3 atau lebih baru |
 | Laravel | 13 |
 | Database | MySQL 8.4 |
+| Administrasi database | phpMyAdmin 5.2.3 |
 | Framework CSS | Tailwind CSS 4 |
 | Frontend | Node.js 24 dan Vite |
 | Library tambahan | Komponen bawaan Laravel untuk autentikasi dan otorisasi |
@@ -48,6 +49,7 @@ Aplikasi web reservasi meja kafe untuk pelanggan dan admin. Pelanggan mendaftar,
 - `users` menyimpan identitas, peran, dan status verifikasi akun.
 - `cafe_tables` menyimpan kode meja, kapasitas, dan status aktif.
 - `reservations` menghubungkan pelanggan dengan meja serta menyimpan jadwal, jumlah tamu, dan status pengajuan.
+- `payments` menyimpan konfirmasi pembayaran, pengirim, nominal rupiah, bukti, dan keputusan admin untuk setiap reservasi.
 
 Waktu reservasi ditampilkan dalam WIB. Durasi awal adalah 60 menit. Pengajuan menunggu dan reservasi diterima menahan meja pada rentang waktunya.
 
@@ -65,6 +67,18 @@ npm ci
 npm run build
 php artisan serve
 ```
+
+## Membuka database di phpMyAdmin
+
+Jalankan Apache dan MySQL di Laragon. Bila phpMyAdmin belum tersedia, pilih **Menu → Tools → Quick add → phpmyadmin**.
+
+Buka [phpMyAdmin lokal](http://127.0.0.1/phpmyadmin/) di browser, masuk dengan akun MySQL lokal, lalu pilih database `reservasi_kafe`. Pengaturan koneksi Laravel ada di `.env`.
+
+## Konfirmasi pembayaran
+
+Setelah reservasi diterima, buka **Reservasi saya** lalu pilih **Konfirmasi pembayaran**. Isi nama pengirim dan nominal, lalu unggah bukti JPG, PNG, atau PDF, maksimal 2 MB. Admin memeriksanya melalui **Verifikasi pembayaran**.
+
+Bukti disimpan di penyimpanan privat Laravel. Jika admin menolak bukti, pelanggan bisa mengirim ulang. Riwayat pengajuan tersedia untuk admin.
 
 ## Akun Demo
 
@@ -85,7 +99,7 @@ Composer memasang dependensi Laravel. npm memasang Tailwind CSS dan Vite. Vite m
 
 | Tools AI | Dipakai untuk | Link percakapan |
 |---|---|---|
-| ChatGPT/Codex | Panduan setup Laravel, MySQL, dan Git serta implementasi dan pengujian alur pendaftaran dan verifikasi akun, migrasi tampilan ke Tailwind CSS, serta implementasi dan pengujian reservasi meja. | [Tambahkan tautan percakapan yang digunakan] |
+| GPT | Panduan setup Laravel, MySQL, phpMyAdmin, dan Git serta implementasi dan pengujian alur pendaftaran dan verifikasi akun, migrasi tampilan ke Tailwind CSS, serta implementasi dan pengujian reservasi meja dan konfirmasi pembayaran. | [Tambahkan tautan percakapan yang digunakan] |
 
 ## Screenshot
 

@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin\AccountReviewController;
+use App\Http\Controllers\Admin\PaymentReviewController;
 use App\Http\Controllers\Admin\ReservationReviewController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ReservationController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,10 +21,13 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/akun/status', [AccountController::class, 'status'])->name('account.status');
     Route::post('/keluar', [AccountController::class, 'logout'])->name('logout');
+    Route::get('/pembayaran/{payment}/bukti', [PaymentController::class, 'download'])->name('payments.proof');
 
     Route::middleware('can:make-reservations')->group(function () {
         Route::get('/reservasi', [ReservationController::class, 'index'])->name('reservations.index');
         Route::post('/reservasi', [ReservationController::class, 'store'])->name('reservations.store');
+        Route::get('/reservasi/{reservation}/pembayaran', [PaymentController::class, 'show'])->name('reservations.payments.show');
+        Route::post('/reservasi/{reservation}/pembayaran', [PaymentController::class, 'store'])->name('reservations.payments.store');
     });
 
     Route::prefix('admin')->name('admin.')->middleware('can:access-admin')->group(function () {
@@ -31,5 +36,8 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/reservasi', [ReservationReviewController::class, 'index'])->name('reservations.index');
         Route::patch('/reservasi/{reservation}', [ReservationReviewController::class, 'update'])->name('reservations.update');
+
+        Route::get('/pembayaran', [PaymentReviewController::class, 'index'])->name('payments.index');
+        Route::patch('/pembayaran/{payment}', [PaymentReviewController::class, 'update'])->name('payments.update');
     });
 });

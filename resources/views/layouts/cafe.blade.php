@@ -21,6 +21,7 @@
                     @can('access-admin')
                         <a class="cafe-nav-link" href="{{ route('admin.accounts.index') }}" @if (request()->routeIs('admin.accounts.*')) aria-current="page" @endif>Verifikasi akun</a>
                         <a class="cafe-nav-link" href="{{ route('admin.reservations.index') }}" @if (request()->routeIs('admin.reservations.*')) aria-current="page" @endif>Verifikasi reservasi</a>
+                        <a class="cafe-nav-link" href="{{ route('admin.payments.index') }}" @if (request()->routeIs('admin.payments.*')) aria-current="page" @endif>Verifikasi pembayaran</a>
                     @else
                         <a class="cafe-nav-link" href="{{ route('account.status') }}" @if (request()->routeIs('account.status')) aria-current="page" @endif>Status akun</a>
                         @can('make-reservations')
