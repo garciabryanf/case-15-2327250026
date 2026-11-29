@@ -1,4 +1,4 @@
-# [Judul Aplikasi]: Case [NN] [Nama Case]
+# Reservasi Meja Kafe — Case 15
 
 > Asesmen Kompetensi Pengembang Web (Web Developer) | LSP UMDP | Batch 8
 > Asesor: Ahmad Farisi, M.Kom.
@@ -9,26 +9,26 @@
 |---|---|
 | Nama | [Nama lengkap] |
 | NPM | [NPM] |
-| Case | [NN]: [Nama case] |
+| Case | 15 — Reservasi Meja Kafe |
 
 ## Deskripsi Aplikasi
 
-[Jelaskan singkat aplikasi yang dibangun, tujuan, dan aktor (Pelanggan/Admin).]
+Aplikasi web reservasi meja kafe untuk pelanggan dan admin. Pelanggan mendaftar, melihat status akun, dan menggunakan layanan reservasi setelah disetujui. Admin memeriksa pendaftaran pelanggan.
 
 ## Fitur Utama
 
 **Pelanggan**
-- [ ] Pendaftaran akun dan melihat status pendaftaran
-- [ ] Login
-- [ ] [Transaksi utama sesuai case]
-- [ ] Melihat status transaksi
+- [x] Pendaftaran akun dan melihat status pendaftaran
+- [x] Login
+- [ ] Reservasi meja
+- [ ] Melihat status reservasi
 - [ ] Konfirmasi pembayaran
 - [ ] Melihat pengumuman
 
 **Admin**
-- [ ] Login
-- [ ] Verifikasi pendaftaran akun (terima/tolak)
-- [ ] Verifikasi transaksi (terima/tolak)
+- [x] Login
+- [x] Verifikasi pendaftaran akun (terima/tolak)
+- [ ] Verifikasi reservasi (terima/tolak)
 - [ ] Verifikasi pembayaran (terima/tolak)
 - [ ] Kelola pengumuman (tambah, ubah, hapus)
 
@@ -36,15 +36,15 @@
 
 | Komponen | Versi / Keterangan |
 |---|---|
-| PHP | [versi] |
-| Laravel | [versi] |
-| Database | MySQL [versi], minimal 3 tabel |
-| Framework CSS | [Bootstrap/Tailwind/...] |
-| Library tambahan | [daftar library] |
+| PHP | 8.3 atau lebih baru |
+| Laravel | 13 |
+| Database | MySQL 8.4 |
+| Framework CSS | Bootstrap 5.3.9 |
+| Library tambahan | Komponen bawaan Laravel untuk autentikasi dan otorisasi |
 
 ## Struktur Database
 
-[Daftar tabel dan relasinya, atau lampirkan gambar ERD.]
+Tabel `users` menyimpan identitas, peran, dan status verifikasi akun. Laravel juga membuat tabel pendukung untuk sesi, reset kata sandi, cache, dan antrean.
 
 ## Instalasi
 
@@ -55,7 +55,7 @@ composer install
 cp .env.example .env
 php artisan key:generate
 # atur koneksi database di .env
-php artisan migrate --seed
+php artisan migrate
 php artisan serve
 ```
 
@@ -63,18 +63,22 @@ php artisan serve
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | [email] | [password] |
-| Pelanggan | [email] | [password] |
+| Admin | Tentukan saat membuat akun | Ditanyakan di terminal |
+| Pelanggan | Daftar melalui halaman /daftar | Tentukan saat mendaftar |
+
+Buat akun admin untuk demo dari direktori proyek. Perintah akan meminta kata sandi secara interaktif.
+
+`php artisan cafe:create-admin admin@example.test`
 
 ## Dependensi
 
-[Daftar package Composer/NPM utama beserta fungsinya.]
+Composer memasang Laravel dan dependensi PHP. Tampilan akun memuat Bootstrap dari CDN dan menggunakan CSS lokal untuk tata letak dasar.
 
 ## Penggunaan AI
 
 | Tools AI | Dipakai untuk | Link percakapan |
 |---|---|---|
-| [ChatGPT/Claude/Gemini/...] | [mis. membuat migration, debugging] | [link share] |
+| ChatGPT/Codex | Panduan setup Laravel, MySQL, dan Git serta implementasi dan pengujian alur pendaftaran dan verifikasi akun. | [Tambahkan tautan percakapan yang digunakan] |
 
 ## Screenshot
 
