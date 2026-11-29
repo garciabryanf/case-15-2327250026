@@ -10,13 +10,13 @@
 
             <div class="home-actions">
                 @guest
-                    <a class="btn cafe-button cafe-button-primary" href="{{ route('register') }}">Daftar akun</a>
-                    <a class="btn cafe-button cafe-button-outline" href="{{ route('login') }}">Masuk</a>
+                    <a class="cafe-button cafe-button-primary" href="{{ route('register') }}">Daftar akun</a>
+                    <a class="cafe-button cafe-button-outline" href="{{ route('login') }}">Masuk</a>
                 @else
                     @can('review-accounts')
-                        <a class="btn cafe-button cafe-button-primary" href="{{ route('admin.accounts.index') }}">Verifikasi akun</a>
+                        <a class="cafe-button cafe-button-primary" href="{{ route('admin.accounts.index') }}">Verifikasi akun</a>
                     @else
-                        <a class="btn cafe-button cafe-button-primary" href="{{ route('account.status') }}">Lihat status akun</a>
+                        <a class="cafe-button cafe-button-primary" href="{{ route('account.status') }}">Lihat status akun</a>
                     @endcan
                 @endguest
             </div>

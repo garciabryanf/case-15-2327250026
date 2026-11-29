@@ -16,7 +16,7 @@
             </div>
         @else
             <div class="account-table-wrap" role="region" aria-label="Daftar pendaftaran" tabindex="0">
-                <table class="table align-middle account-table">
+                <table class="account-table">
                     <thead>
                         <tr>
                             <th scope="col">Pelanggan</th>
@@ -34,8 +34,8 @@
                                     <form class="decision-form" method="post" action="{{ route('admin.accounts.update', $account) }}" aria-label="Verifikasi akun {{ $account->email }}">
                                         @csrf
                                         @method('PATCH')
-                                        <button class="btn cafe-button cafe-button-primary" type="submit" name="decision" value="approved">Terima</button>
-                                        <button class="btn cafe-button cafe-button-outline" type="submit" name="decision" value="rejected">Tolak</button>
+                                        <button class="cafe-button cafe-button-primary" type="submit" name="decision" value="approved">Terima</button>
+                                        <button class="cafe-button cafe-button-outline" type="submit" name="decision" value="rejected">Tolak</button>
                                     </form>
                                 </td>
                             </tr>
@@ -44,9 +44,11 @@
                 </table>
             </div>
 
-            <div class="account-pagination">
-                {{ $accounts->links('pagination::bootstrap-5') }}
-            </div>
+            @if ($accounts->hasPages())
+                <div class="account-pagination">
+                    {{ $accounts->links('pagination::tailwind') }}
+                </div>
+            @endif
         @endif
     </section>
 @endsection

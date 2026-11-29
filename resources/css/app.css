@@ -1,9 +1,273 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@source '../views';
+@source '../js';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/tailwind.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-cafe-background: #f6efe6;
+    --color-cafe-surface: #fffdf8;
+    --color-cafe-ink: #31251e;
+    --color-cafe-muted: #67564a;
+    --color-cafe-border: #e5d7ca;
+    --color-cafe-accent: #893b2c;
+    --color-cafe-accent-hover: #722e22;
+    --color-cafe-focus: #a84a34;
+    --color-cafe-panel: #f8efe4;
+    --font-cafe-heading: Georgia, serif;
+}
+
+@layer base {
+    body {
+        @apply bg-cafe-background font-sans text-base leading-[1.6] text-cafe-ink;
+    }
+
+    a {
+        @apply text-cafe-accent underline underline-offset-4;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-cafe-focus);
+        outline-offset: 3px;
+    }
+}
+
+@layer components {
+    .skip-link {
+        @apply absolute top-2 left-2 z-10 -translate-y-[150%] border border-cafe-accent bg-cafe-surface px-3 py-2;
+    }
+
+    .skip-link:focus {
+        @apply translate-y-0;
+    }
+
+    .site-wrap {
+        @apply mx-auto max-w-[70rem];
+        width: calc(100% - 2.5rem);
+    }
+
+    .site-header {
+        @apply border-b border-cafe-border bg-cafe-surface;
+    }
+
+    .header-inner {
+        @apply flex min-h-18 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2;
+    }
+
+    .site-name {
+        @apply inline-flex min-h-11 items-center font-cafe-heading text-[1.3rem] leading-tight font-bold text-cafe-ink no-underline;
+    }
+
+    .site-nav {
+        @apply flex flex-wrap items-center gap-3;
+    }
+
+    .cafe-nav-link {
+        @apply inline-flex min-h-11 items-center px-1 text-cafe-muted no-underline;
+    }
+
+    .cafe-nav-link:hover,
+    .cafe-nav-link[aria-current='page'] {
+        @apply text-cafe-accent underline;
+    }
+
+    .page-main {
+        padding-block: clamp(1.75rem, 6vw, 5rem) 4rem;
+    }
+
+    .page-main:focus {
+        @apply outline-none;
+    }
+
+    .cafe-notice {
+        @apply mx-auto mb-4 rounded-lg border px-4 py-3;
+        overflow-wrap: anywhere;
+    }
+
+    .cafe-notice p {
+        @apply mb-1 font-semibold;
+    }
+
+    .cafe-notice ul {
+        @apply list-disc ps-5;
+    }
+
+    .cafe-notice-success {
+        @apply border-[#afcbb3] bg-[#e5f0e5] text-[#254f2e];
+    }
+
+    .cafe-notice-error {
+        @apply border-[#e0ada5] bg-[#fae7e3] text-[#7d2e27];
+    }
+
+    .account-card,
+    .admin-panel,
+    .home-panel {
+        @apply rounded-[1.1rem] border border-cafe-border bg-cafe-surface;
+        padding: clamp(1.25rem, 4vw, 2.75rem);
+        box-shadow: 0 0.7rem 1.9rem rgb(70 37 15 / 7%);
+    }
+
+    .account-card {
+        @apply mx-auto w-full max-w-[30rem];
+    }
+
+    .page-main h1 {
+        @apply font-cafe-heading leading-[1.05] font-semibold tracking-[-0.03em];
+        font-size: clamp(2rem, 5vw, 3.35rem);
+    }
+
+    .page-description {
+        @apply mt-3.5 text-cafe-muted;
+    }
+
+    .account-form {
+        @apply mt-6 grid gap-4;
+    }
+
+    .cafe-form-label {
+        @apply mb-1 inline-block font-semibold;
+    }
+
+    .cafe-form-control {
+        @apply block min-h-[2.9rem] w-full rounded-lg border border-[#ae9a8a] bg-white px-3 py-2 text-cafe-ink;
+    }
+
+    .cafe-form-control:focus {
+        @apply border-cafe-focus;
+        outline: 2px solid var(--color-cafe-focus);
+        outline-offset: 1px;
+    }
+
+    .cafe-form-control[aria-invalid='true'] {
+        @apply border-[#a23930];
+    }
+
+    .cafe-button {
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border px-4 py-2 text-center text-[0.95rem] leading-tight font-semibold no-underline;
+    }
+
+    .cafe-button-primary {
+        @apply border-cafe-accent bg-cafe-accent text-white;
+    }
+
+    .cafe-button-primary:hover,
+    .cafe-button-primary:active {
+        @apply border-cafe-accent-hover bg-cafe-accent-hover;
+    }
+
+    .cafe-button-outline {
+        @apply border-cafe-accent bg-transparent text-cafe-accent;
+    }
+
+    .cafe-button-outline:hover,
+    .cafe-button-outline:active {
+        @apply border-cafe-accent-hover bg-[#f4e3d9] text-cafe-accent-hover;
+    }
+
+    .account-footnote {
+        @apply mt-5 text-cafe-muted;
+    }
+
+    .approval-badge {
+        @apply mt-4 inline-block rounded-full px-3 py-1 text-sm font-bold;
+    }
+
+    .approval-approved {
+        @apply bg-[#e5f0e5] text-[#254f2e];
+    }
+
+    .approval-rejected {
+        @apply bg-[#fae7e3] text-[#7d2e27];
+    }
+
+    .approval-pending {
+        @apply bg-[#f5e6c5] text-[#604413];
+    }
+
+    .account-details {
+        @apply mt-5 grid gap-3 border-t border-cafe-border pt-4;
+        overflow-wrap: anywhere;
+    }
+
+    .account-details dt {
+        @apply text-sm font-semibold text-cafe-muted;
+    }
+
+    .empty-state,
+    .home-note {
+        @apply rounded-xl border border-cafe-border bg-cafe-panel;
+        padding: clamp(1rem, 3vw, 1.6rem);
+    }
+
+    .empty-state {
+        @apply mt-5;
+    }
+
+    .empty-state a {
+        @apply mt-1 inline-block;
+    }
+
+    .account-table-wrap {
+        @apply mt-5 max-w-full overflow-x-auto;
+    }
+
+    .account-table {
+        @apply w-full min-w-[25rem] border-collapse text-cafe-ink;
+    }
+
+    .account-table th,
+    .account-table td {
+        @apply border-b border-cafe-border p-3.5 text-left align-middle;
+    }
+
+    .account-table thead {
+        @apply bg-cafe-panel;
+    }
+
+    .account-table-name,
+    .account-table-email {
+        @apply block;
+        overflow-wrap: anywhere;
+    }
+
+    .account-table-email {
+        @apply text-sm font-normal text-cafe-muted;
+    }
+
+    .decision-form,
+    .home-actions {
+        @apply flex flex-wrap gap-2;
+    }
+
+    .account-pagination {
+        @apply mt-5;
+    }
+
+    .account-pagination a {
+        @apply no-underline;
+    }
+
+    .home-panel {
+        @apply grid items-center border-t-[0.3rem] border-t-cafe-accent min-[49rem]:grid-cols-[1.65fr_1fr];
+        gap: clamp(1.25rem, 4vw, 2.75rem);
+    }
+
+    .home-panel h1 {
+        font-size: clamp(2.4rem, 7vw, 4.6rem);
+    }
+
+    .home-actions {
+        @apply mt-5;
+    }
+
+    .home-note h2 {
+        @apply mb-1.5 font-cafe-heading text-xl leading-tight font-semibold;
+    }
+
+    .home-note p {
+        @apply text-cafe-muted;
+    }
 }

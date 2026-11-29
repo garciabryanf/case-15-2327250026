@@ -39,7 +39,8 @@ Aplikasi web reservasi meja kafe untuk pelanggan dan admin. Pelanggan mendaftar,
 | PHP | 8.3 atau lebih baru |
 | Laravel | 13 |
 | Database | MySQL 8.4 |
-| Framework CSS | Bootstrap 5.3.9 |
+| Framework CSS | Tailwind CSS 4 |
+| Frontend | Node.js 24 dan Vite |
 | Library tambahan | Komponen bawaan Laravel untuk autentikasi dan otorisasi |
 
 ## Struktur Database
@@ -56,6 +57,8 @@ cp .env.example .env
 php artisan key:generate
 # atur koneksi database di .env
 php artisan migrate
+npm ci
+npm run build
 php artisan serve
 ```
 
@@ -72,13 +75,13 @@ Buat akun admin untuk demo dari direktori proyek. Perintah akan meminta kata san
 
 ## Dependensi
 
-Composer memasang Laravel dan dependensi PHP. Tampilan akun memuat Bootstrap dari CDN dan menggunakan CSS lokal untuk tata letak dasar.
+Composer memasang dependensi Laravel. npm memasang Tailwind CSS dan Vite. Vite membangun aset dari resources/css/app.css untuk dipakai halaman Blade. Jalankan npm run dev di terminal terpisah jika ingin melihat perubahan CSS langsung saat mengedit.
 
 ## Penggunaan AI
 
 | Tools AI | Dipakai untuk | Link percakapan |
 |---|---|---|
-| ChatGPT/Codex | Panduan setup Laravel, MySQL, dan Git serta implementasi dan pengujian alur pendaftaran dan verifikasi akun. | [Tambahkan tautan percakapan yang digunakan] |
+| ChatGPT/Codex | Panduan setup Laravel, MySQL, dan Git serta implementasi dan pengujian alur pendaftaran dan verifikasi akun, serta migrasi tampilan ke Tailwind CSS. | [Tambahkan tautan percakapan yang digunakan] |
 
 ## Screenshot
 
