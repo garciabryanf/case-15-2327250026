@@ -26,5 +26,9 @@
                 <dd>{{ $account->email }}</dd>
             </div>
         </dl>
+
+        @can('make-reservations')
+            <a class="cafe-button cafe-button-primary mt-5" href="{{ route('reservations.index') }}">Reservasi meja</a>
+        @endcan
     </section>
 @endsection

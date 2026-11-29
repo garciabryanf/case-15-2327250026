@@ -6,15 +6,18 @@
     <section class="home-panel" aria-labelledby="home-title">
         <div>
             <h1 id="home-title">Reservasi Meja Kafe</h1>
-            <p class="page-description">Siapkan akun pelanggan untuk reservasi meja kafe.</p>
+            <p class="page-description">Ajukan reservasi meja dan pantau statusnya dari akun pelanggan.</p>
 
             <div class="home-actions">
                 @guest
                     <a class="cafe-button cafe-button-primary" href="{{ route('register') }}">Daftar akun</a>
                     <a class="cafe-button cafe-button-outline" href="{{ route('login') }}">Masuk</a>
                 @else
-                    @can('review-accounts')
+                    @can('access-admin')
                         <a class="cafe-button cafe-button-primary" href="{{ route('admin.accounts.index') }}">Verifikasi akun</a>
+                        <a class="cafe-button cafe-button-outline" href="{{ route('admin.reservations.index') }}">Verifikasi reservasi</a>
+                    @elsecan('make-reservations')
+                        <a class="cafe-button cafe-button-primary" href="{{ route('reservations.index') }}">Reservasi meja</a>
                     @else
                         <a class="cafe-button cafe-button-primary" href="{{ route('account.status') }}">Lihat status akun</a>
                     @endcan

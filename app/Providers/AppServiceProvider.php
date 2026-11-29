@@ -14,8 +14,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Gate::define('review-accounts', function (User $user): bool {
+        Gate::define('access-admin', function (User $user): bool {
             return $user->role === 'admin' && $user->approval_status === 'approved';
+        });
+
+        Gate::define('make-reservations', function (User $user): bool {
+            return $user->role === 'customer' && $user->approval_status === 'approved';
         });
     }
 }

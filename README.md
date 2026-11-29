@@ -13,22 +13,22 @@
 
 ## Deskripsi Aplikasi
 
-Aplikasi web reservasi meja kafe untuk pelanggan dan admin. Pelanggan mendaftar, melihat status akun, dan menggunakan layanan reservasi setelah disetujui. Admin memeriksa pendaftaran pelanggan.
+Aplikasi web reservasi meja kafe untuk pelanggan dan admin. Pelanggan mendaftar, melihat status akun, dan menggunakan layanan reservasi setelah disetujui. Admin memeriksa pendaftaran pelanggan dan pengajuan reservasi.
 
 ## Fitur Utama
 
 **Pelanggan**
 - [x] Pendaftaran akun dan melihat status pendaftaran
 - [x] Login
-- [ ] Reservasi meja
-- [ ] Melihat status reservasi
+- [x] Reservasi meja
+- [x] Melihat status reservasi
 - [ ] Konfirmasi pembayaran
 - [ ] Melihat pengumuman
 
 **Admin**
 - [x] Login
 - [x] Verifikasi pendaftaran akun (terima/tolak)
-- [ ] Verifikasi reservasi (terima/tolak)
+- [x] Verifikasi reservasi (terima/tolak)
 - [ ] Verifikasi pembayaran (terima/tolak)
 - [ ] Kelola pengumuman (tambah, ubah, hapus)
 
@@ -45,7 +45,11 @@ Aplikasi web reservasi meja kafe untuk pelanggan dan admin. Pelanggan mendaftar,
 
 ## Struktur Database
 
-Tabel `users` menyimpan identitas, peran, dan status verifikasi akun. Laravel juga membuat tabel pendukung untuk sesi, reset kata sandi, cache, dan antrean.
+- `users` menyimpan identitas, peran, dan status verifikasi akun.
+- `cafe_tables` menyimpan kode meja, kapasitas, dan status aktif.
+- `reservations` menghubungkan pelanggan dengan meja serta menyimpan jadwal, jumlah tamu, dan status pengajuan.
+
+Waktu reservasi ditampilkan dalam WIB. Durasi awal adalah 60 menit. Pengajuan menunggu dan reservasi diterima menahan meja pada rentang waktunya.
 
 ## Instalasi
 
@@ -56,7 +60,7 @@ composer install
 cp .env.example .env
 php artisan key:generate
 # atur koneksi database di .env
-php artisan migrate
+php artisan migrate --seed
 npm ci
 npm run build
 php artisan serve
@@ -81,7 +85,7 @@ Composer memasang dependensi Laravel. npm memasang Tailwind CSS dan Vite. Vite m
 
 | Tools AI | Dipakai untuk | Link percakapan |
 |---|---|---|
-| ChatGPT/Codex | Panduan setup Laravel, MySQL, dan Git serta implementasi dan pengujian alur pendaftaran dan verifikasi akun, serta migrasi tampilan ke Tailwind CSS. | [Tambahkan tautan percakapan yang digunakan] |
+| ChatGPT/Codex | Panduan setup Laravel, MySQL, dan Git serta implementasi dan pengujian alur pendaftaran dan verifikasi akun, migrasi tampilan ke Tailwind CSS, serta implementasi dan pengujian reservasi meja. | [Tambahkan tautan percakapan yang digunakan] |
 
 ## Screenshot
 

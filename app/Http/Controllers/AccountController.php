@@ -56,7 +56,7 @@ class AccountController extends Controller
 
         $request->session()->regenerate();
 
-        if ($request->user()->can('review-accounts')) {
+        if ($request->user()->can('access-admin')) {
             return to_route('admin.accounts.index');
         }
 
