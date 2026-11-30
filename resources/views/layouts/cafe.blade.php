@@ -22,11 +22,13 @@
                         <a class="cafe-nav-link" href="{{ route('admin.accounts.index') }}" @if (request()->routeIs('admin.accounts.*')) aria-current="page" @endif>Verifikasi akun</a>
                         <a class="cafe-nav-link" href="{{ route('admin.reservations.index') }}" @if (request()->routeIs('admin.reservations.*')) aria-current="page" @endif>Verifikasi reservasi</a>
                         <a class="cafe-nav-link" href="{{ route('admin.payments.index') }}" @if (request()->routeIs('admin.payments.*')) aria-current="page" @endif>Verifikasi pembayaran</a>
+                        <a class="cafe-nav-link" href="{{ route('admin.announcements.index') }}" @if (request()->routeIs('admin.announcements.*')) aria-current="page" @endif>Kelola pengumuman</a>
                     @else
                         <a class="cafe-nav-link" href="{{ route('account.status') }}" @if (request()->routeIs('account.status')) aria-current="page" @endif>Status akun</a>
                         @can('make-reservations')
                             <a class="cafe-nav-link" href="{{ route('reservations.index') }}" @if (request()->routeIs('reservations.*')) aria-current="page" @endif>Reservasi saya</a>
                         @endcan
+                        <a class="cafe-nav-link" href="{{ route('announcements.index') }}" @if (request()->routeIs('announcements.index')) aria-current="page" @endif>Pengumuman</a>
                     @endcan
 
                     <form method="post" action="{{ route('logout') }}">
