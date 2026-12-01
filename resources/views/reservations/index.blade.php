@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="grid items-start gap-6 lg:grid-cols-[minmax(17rem,22rem)_minmax(0,1fr)]">
-        <section class="admin-panel" aria-labelledby="reservation-title">
+        <section class="customer-panel min-w-0" aria-labelledby="reservation-title">
             <h1 id="reservation-title">Reservasi meja</h1>
             <p class="page-description" id="reservation-duration">Satu reservasi berlaku selama {{ \App\Models\Reservation::DURATION_MINUTES }} menit. Jam yang dipilih menggunakan WIB.</p>
 
@@ -54,8 +54,8 @@
             @endif
         </section>
 
-        <section class="admin-panel min-w-0" aria-labelledby="reservations-heading">
-            <h2 class="font-cafe-heading text-2xl font-semibold" id="reservations-heading">Reservasi saya</h2>
+        <section class="customer-panel min-w-0" aria-labelledby="reservations-heading">
+            <h2 class="text-2xl font-bold tracking-tight" id="reservations-heading">Reservasi saya</h2>
 
             @if ($reservations->isEmpty())
                 <div class="empty-state">

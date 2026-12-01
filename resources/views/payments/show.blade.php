@@ -4,12 +4,12 @@
 
 @section('content')
     <div class="mx-auto max-w-2xl">
-        <a class="mb-4 inline-block" href="{{ route('reservations.index') }}">Kembali ke reservasi saya</a>
+        <a class="cafe-button cafe-button-outline mb-4 bg-cafe-surface" href="{{ route('reservations.index') }}">Kembali ke reservasi saya</a>
 
-        <section class="admin-panel" aria-labelledby="payment-title">
+        <section class="customer-panel" aria-labelledby="payment-title">
             <h1 id="payment-title">Konfirmasi pembayaran</h1>
 
-            <div class="mt-5 rounded-lg border border-cafe-border bg-cafe-panel p-4">
+            <div class="mt-5 rounded-2xl border border-cafe-border bg-cafe-panel p-4">
                 <p class="font-semibold">Meja {{ $reservation->cafeTable->code }} · {{ $reservation->party_size }} tamu</p>
                 <x-reservation-time :starts-at="$reservation->starts_at" :ends-at="$reservation->ends_at" />
             </div>

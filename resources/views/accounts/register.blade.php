@@ -4,6 +4,8 @@
 
 @section('content')
     <section class="account-card" aria-labelledby="register-title">
+        <a class="cafe-button cafe-button-outline mb-5" href="{{ route('home') }}">Kembali ke beranda</a>
+
         <h1 id="register-title">Daftar akun</h1>
         <p class="page-description">Akunmu akan diperiksa oleh admin setelah pendaftaran.</p>
 

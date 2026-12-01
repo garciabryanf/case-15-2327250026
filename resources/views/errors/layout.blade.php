@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title') | Reservasi Meja Kafe</title>
+    <title>@yield('title') | The Café Terrace</title>
     <style>
         * { box-sizing: border-box; }
 
@@ -13,24 +13,25 @@
             display: grid;
             place-items: center;
             padding: 1.25rem;
-            background: #f6efe6;
-            color: #31251e;
+            background: #e5c4c3;
+            color: #351e15;
             font: 1rem/1.6 system-ui, sans-serif;
         }
 
         main {
             width: min(100%, 38rem);
             padding: clamp(1.5rem, 6vw, 3rem);
-            border: 1px solid #e5d7ca;
-            border-radius: 1rem;
-            background: #fffdf8;
+            border: 1px solid #b89b8e;
+            border-radius: 1.5rem;
+            background: #fbf3ea;
+            box-shadow: 0 16px 35px -18px #58372680;
         }
 
-        .code { margin: 0 0 .5rem; color: #893b2c; font-weight: 700; }
+        .code { margin: 0 0 .5rem; color: #78503e; font-weight: 700; }
         h1 { margin: 0; font: 600 clamp(2rem, 6vw, 3.1rem)/1.15 Georgia, serif; }
-        p { margin: .75rem 0 1.5rem; color: #67564a; }
-        a { color: #893b2c; font-weight: 600; text-underline-offset: .2em; }
-        a:focus-visible { outline: 3px solid #a84a34; outline-offset: 3px; }
+        p { margin: .75rem 0 1.5rem; color: #634638; }
+        a { color: #6c4534; font-weight: 600; text-underline-offset: .2em; }
+        a:focus-visible { outline: 3px solid #78503e; outline-offset: 3px; }
     </style>
 </head>
 <body>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Beranda') | Reservasi Meja Kafe</title>
+    <title>@yield('title', 'Beranda') | The Café Terrace</title>
     @vite('resources/css/app.css')
 </head>
 <body class="min-h-screen antialiased">
@@ -11,7 +11,7 @@
 
     <header class="site-header">
         <div class="site-wrap header-inner">
-            <a class="site-name" href="{{ route('home') }}">Reservasi Meja Kafe</a>
+            <a class="site-name" href="{{ route('home') }}">The Café Terrace</a>
 
             <nav class="site-nav" aria-label="Navigasi utama">
                 @guest

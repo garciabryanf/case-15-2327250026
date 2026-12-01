@@ -3,7 +3,7 @@
 @section('title', 'Beranda')
 
 @section('content')
-    <section class="home-panel" aria-labelledby="home-title">
+    <section @class(['home-panel', 'home-panel-with-note' => auth()->guest()]) aria-labelledby="home-title">
         <div>
             <h1 id="home-title">Reservasi Meja Kafe</h1>
             <p class="page-description">Ajukan reservasi meja dan pantau statusnya dari akun pelanggan.</p>

@@ -7,21 +7,22 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --color-cafe-background: #f6efe6;
-    --color-cafe-surface: #fffdf8;
-    --color-cafe-ink: #31251e;
-    --color-cafe-muted: #67564a;
-    --color-cafe-border: #e5d7ca;
-    --color-cafe-accent: #893b2c;
-    --color-cafe-accent-hover: #722e22;
-    --color-cafe-focus: #a84a34;
-    --color-cafe-panel: #f8efe4;
+    --color-cafe-background: #e5c4c3;
+    --color-cafe-surface: #fbf3ea;
+    --color-cafe-ink: #351e15;
+    --color-cafe-muted: #634638;
+    --color-cafe-border: #b89b8e;
+    --color-cafe-accent: #78503e;
+    --color-cafe-accent-hover: #59382a;
+    --color-cafe-focus: #8e4d3b;
+    --color-cafe-panel: #eee0d3;
     --font-cafe-heading: Georgia, serif;
 }
 
 @layer base {
     body {
         @apply bg-cafe-background font-sans text-base leading-[1.6] text-cafe-ink;
+        background-image: linear-gradient(135deg, #edd3d0, #e5c4c3 48%, #dbb6b8);
     }
 
     a {
@@ -44,33 +45,36 @@
     }
 
     .site-wrap {
-        @apply mx-auto max-w-[70rem];
-        width: calc(100% - 2.5rem);
+        @apply mx-auto max-w-[78rem];
+        width: calc(100% - clamp(1.5rem, 6vw, 5rem));
     }
 
     .site-header {
-        @apply border-b border-cafe-border bg-cafe-surface;
+        @apply border-b border-cafe-border bg-[#f8f0e6] shadow-sm;
     }
 
     .header-inner {
-        @apply flex min-h-18 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2;
+        @apply flex min-h-18 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 lg:min-h-24;
     }
 
     .site-name {
-        @apply inline-flex min-h-11 items-center font-cafe-heading text-[1.3rem] leading-tight font-bold text-cafe-ink no-underline;
+        @apply inline-flex min-h-11 items-center font-cafe-heading text-[clamp(1.4rem,4vw,2.7rem)] leading-tight font-bold text-cafe-ink italic no-underline;
     }
 
     .site-nav {
-        @apply flex flex-wrap items-center gap-3;
+        @apply flex flex-wrap items-center gap-1.5 sm:gap-2;
     }
 
     .cafe-nav-link {
-        @apply inline-flex min-h-11 items-center px-1 text-cafe-muted no-underline;
+        @apply inline-flex min-h-11 items-center rounded-xl px-3 py-2 text-sm leading-tight font-semibold text-cafe-muted no-underline;
     }
 
-    .cafe-nav-link:hover,
+    .cafe-nav-link:hover {
+        @apply bg-cafe-panel text-cafe-ink;
+    }
+
     .cafe-nav-link[aria-current='page'] {
-        @apply text-cafe-accent underline;
+        @apply bg-cafe-accent text-white;
     }
 
     .page-main {
@@ -104,10 +108,11 @@
 
     .account-card,
     .admin-panel,
-    .home-panel {
-        @apply rounded-[1.1rem] border border-cafe-border bg-cafe-surface;
+    .home-panel,
+    .customer-panel {
+        @apply rounded-[1.5rem] border border-cafe-border bg-cafe-surface sm:rounded-[2rem];
         padding: clamp(1.25rem, 4vw, 2.75rem);
-        box-shadow: 0 0.7rem 1.9rem rgb(70 37 15 / 7%);
+        box-shadow: 0 16px 35px -18px rgb(88 55 38 / 50%);
     }
 
     .account-card {
@@ -115,8 +120,8 @@
     }
 
     .page-main h1 {
-        @apply font-cafe-heading leading-[1.05] font-semibold tracking-[-0.03em];
-        font-size: clamp(2rem, 5vw, 3.35rem);
+        @apply leading-[1.08] font-bold tracking-[-0.04em];
+        font-size: clamp(1.8rem, 4vw, 3.3rem);
     }
 
     .page-description {
@@ -132,7 +137,7 @@
     }
 
     .cafe-form-control {
-        @apply block min-h-[2.9rem] w-full rounded-lg border border-[#ae9a8a] bg-white px-3 py-2 text-cafe-ink;
+        @apply block min-h-[2.9rem] w-full min-w-0 rounded-xl border border-cafe-border bg-[#fffaf5] px-3 py-2 text-cafe-ink;
     }
 
     .cafe-form-control:focus {
@@ -146,7 +151,7 @@
     }
 
     .cafe-button {
-        @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border px-4 py-2 text-center text-[0.95rem] leading-tight font-semibold no-underline;
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl border px-4 py-2 text-center text-[0.95rem] leading-tight font-semibold no-underline;
     }
 
     .cafe-button-primary {
@@ -164,7 +169,7 @@
 
     .cafe-button-outline:hover,
     .cafe-button-outline:active {
-        @apply border-cafe-accent-hover bg-[#f4e3d9] text-cafe-accent-hover;
+        @apply border-cafe-accent-hover bg-cafe-panel text-cafe-accent-hover;
     }
 
     .account-footnote {
@@ -198,7 +203,7 @@
 
     .empty-state,
     .home-note {
-        @apply rounded-xl border border-cafe-border bg-cafe-panel;
+        @apply rounded-2xl border border-cafe-border bg-cafe-panel;
         padding: clamp(1rem, 3vw, 1.6rem);
     }
 
@@ -251,12 +256,17 @@
     }
 
     .home-panel {
-        @apply grid items-center border-t-[0.3rem] border-t-cafe-accent min-[49rem]:grid-cols-[1.65fr_1fr];
+        @apply grid items-center;
         gap: clamp(1.25rem, 4vw, 2.75rem);
+        padding: clamp(1.5rem, 5vw, 4.25rem);
+    }
+
+    .home-panel-with-note {
+        @apply min-[49rem]:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)];
     }
 
     .home-panel h1 {
-        font-size: clamp(2.4rem, 7vw, 4.6rem);
+        font-size: clamp(2.1rem, 5vw, 4rem);
     }
 
     .home-actions {

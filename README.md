@@ -129,7 +129,7 @@ Composer memasang Laravel. npm memasang Tailwind CSS dan Vite. Vite membangun as
 
 | Tools AI | Dipakai untuk | Link percakapan |
 |---|---|---|
-| GPT | Panduan setup Laravel, MySQL, phpMyAdmin, dan Git. Bantuan implementasi dan pengujian akun, reservasi, pembayaran, pengumuman, video, halaman kesalahan, dan tampilan Tailwind CSS. | Tambahkan tautan percakapan yang digunakan. |
+| GPT | Panduan setup Laravel, MySQL, phpMyAdmin, dan Git. Bantuan implementasi dan pengujian akun, reservasi, pembayaran, pengumuman, video, halaman kesalahan, dan tampilan Tailwind CSS. | Tambahkan tautan chat proyek utama. [Percakapan latihan Case 15](https://chatgpt.com/s/cx_6b0e6ba8645c8191833536f3c23ebd94) |
 
 ## Screenshot
 

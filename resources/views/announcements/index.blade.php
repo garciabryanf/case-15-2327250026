@@ -3,7 +3,7 @@
 @section('title', 'Pengumuman')
 
 @section('content')
-    <section class="admin-panel mx-auto max-w-4xl" aria-labelledby="announcements-title">
+    <section class="customer-panel mx-auto max-w-4xl" aria-labelledby="announcements-title">
         <h1 id="announcements-title">Pengumuman</h1>
 
         @if ($announcements->isEmpty())
@@ -18,7 +18,7 @@
                 @foreach ($announcements as $announcement)
                     <article class="py-5 first:pt-0 last:pb-0" aria-labelledby="announcement-{{ $announcement->id }}">
                         <header>
-                            <h2 class="wrap-break-word font-cafe-heading text-2xl font-semibold" id="announcement-{{ $announcement->id }}">
+                            <h2 class="wrap-break-word text-2xl font-bold tracking-tight" id="announcement-{{ $announcement->id }}">
                                 {{ $announcement->title }}
                             </h2>
                             <time class="text-sm text-cafe-muted" datetime="{{ $announcement->created_at->toIso8601String() }}">

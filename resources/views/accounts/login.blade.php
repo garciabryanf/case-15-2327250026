@@ -4,6 +4,8 @@
 
 @section('content')
     <section class="account-card" aria-labelledby="login-title">
+        <a class="cafe-button cafe-button-outline mb-5" href="{{ route('home') }}">Kembali ke beranda</a>
+
         <h1 id="login-title">Masuk</h1>
         <p class="page-description">Masuk untuk membuka akunmu.</p>
 

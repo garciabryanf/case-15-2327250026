@@ -11,6 +11,15 @@ class AccountFlowTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_login_and_registration_link_back_to_the_homepage(): void
+    {
+        $homeLink = 'href="'.route('home').'">Kembali ke beranda</a>';
+
+        foreach (['login', 'register'] as $page) {
+            $this->get(route($page))->assertOk()->assertSee($homeLink, false);
+        }
+    }
+
     public function test_registration_creates_a_pending_customer(): void
     {
         $response = $this->post(route('register.store'), [
