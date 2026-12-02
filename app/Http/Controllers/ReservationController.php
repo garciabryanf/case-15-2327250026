@@ -45,7 +45,9 @@ class ReservationController extends Controller
             }
 
             if ($validated['party_size'] > $table->capacity) {
-                throw ValidationException::withMessages(['party_size' => 'Jumlah tamu melebihi kapasitas meja.']);
+                throw ValidationException::withMessages([
+                    'party_size' => "Jumlah tamu melebihi kapasitas meja. Meja {$table->code} maksimal {$table->capacity} orang.",
+                ]);
             }
 
             if (! $startsAt->isFuture()) {

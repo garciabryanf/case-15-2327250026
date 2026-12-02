@@ -88,7 +88,9 @@ class ReservationFlowTest extends TestCase
         $this->from(route('reservations.index'))
             ->post(route('reservations.store'), $this->reservationInput($table, ['party_size' => 5]))
             ->assertRedirect(route('reservations.index'))
-            ->assertSessionHasErrors('party_size');
+            ->assertSessionHasErrors([
+                'party_size' => "Jumlah tamu melebihi kapasitas meja. Meja {$table->code} maksimal 4 orang.",
+            ]);
 
         $this->assertDatabaseCount('reservations', 0);
     }

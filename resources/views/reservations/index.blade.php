@@ -45,8 +45,11 @@
                     <div>
                         <label class="cafe-form-label" for="party_size">Jumlah tamu</label>
                         <input class="cafe-form-control" id="party_size" name="party_size" type="number"
-                            min="1" max="{{ $tables->max('capacity') }}" value="{{ old('party_size', 1) }}"
-                            required @error('party_size') aria-invalid="true" @enderror>
+                            min="1" value="{{ old('party_size', 1) }}"
+                            required @error('party_size') aria-invalid="true" aria-describedby="party-size-error" @enderror>
+                        @error('party_size')
+                            <p class="mt-1 text-sm font-semibold text-red-700" id="party-size-error">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <button class="cafe-button cafe-button-primary" type="submit">Ajukan reservasi</button>
