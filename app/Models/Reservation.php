@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable(['user_id', 'cafe_table_id', 'starts_at', 'ends_at', 'party_size', 'status'])]
+#[Fillable(['user_id', 'cafe_table_id', 'starts_at', 'ends_at', 'party_size', 'catatan', 'status'])]
 class Reservation extends Model
 {
     public const TIMEZONE = 'Asia/Jakarta';

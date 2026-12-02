@@ -52,6 +52,13 @@
                         @enderror
                     </div>
 
+                    <div>
+                        <label class="cafe-form-label" for="catatan">Catatan (opsional)</label>
+                        <textarea class="cafe-form-control" id="catatan" name="catatan" rows="3" maxlength="500"
+                            placeholder="Permintaan khusus, misalnya meja dekat jendela"
+                            @error('catatan') aria-invalid="true" @enderror>{{ old('catatan') }}</textarea>
+                    </div>
+
                     <button class="cafe-button cafe-button-primary" type="submit">Ajukan reservasi</button>
                 </form>
             @endif

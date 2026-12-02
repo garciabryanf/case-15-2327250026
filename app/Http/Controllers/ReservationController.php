@@ -28,6 +28,9 @@ class ReservationController extends Controller
             'date' => ['required', 'date_format:Y-m-d'],
             'start_time' => ['required', 'date_format:H:i'],
             'party_size' => ['required', 'integer', 'min:1'],
+            'catatan' => ['nullable', 'string', 'max:500'],
+        ], [
+            'catatan.max' => 'Catatan maksimal 500 karakter.',
         ]);
 
         $startsAt = CarbonImmutable::createFromFormat(
@@ -72,6 +75,7 @@ class ReservationController extends Controller
                 'starts_at' => $startsAt,
                 'ends_at' => $endsAt,
                 'party_size' => $validated['party_size'],
+                'catatan' => $validated['catatan'] ?? null,
                 'status' => Reservation::PENDING,
             ]);
         });

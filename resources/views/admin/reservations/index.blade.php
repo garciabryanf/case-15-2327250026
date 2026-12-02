@@ -22,7 +22,7 @@
         <div class="relative mt-3 w-full max-w-full overflow-x-auto rounded-2xl border border-[#b89b8e] xl:mt-8"
             role="region" aria-label="Tabel verifikasi reservasi" tabindex="0"
             aria-describedby="reservation-scroll-hint">
-            <table class="w-full min-w-[47rem] border-collapse text-left text-sm [&_td]:border-t [&_td]:border-[#d4c0b3] [&_td]:px-4 [&_td]:py-4 [&_td]:align-middle [&_td+td]:border-l [&_th]:border-[#c5ad9f] [&_th]:px-4 [&_th]:py-3 [&_th+th]:border-l xl:[&_td]:px-5 xl:[&_th]:px-5">
+            <table class="w-full min-w-[60rem] border-collapse text-left text-sm [&_td]:border-t [&_td]:border-[#d4c0b3] [&_td]:px-4 [&_td]:py-4 [&_td]:align-middle [&_td+td]:border-l [&_th]:border-[#c5ad9f] [&_th]:px-4 [&_th]:py-3 [&_th+th]:border-l xl:[&_td]:px-5 xl:[&_th]:px-5">
                 <caption class="sr-only">Daftar pengajuan reservasi meja</caption>
                 <thead class="bg-[#ebddd1] text-base font-semibold">
                     <tr>
@@ -30,6 +30,7 @@
                         <th scope="col">Kode Meja</th>
                         <th scope="col" class="w-[23%]">Jadwal</th>
                         <th scope="col">Jumlah Tamu</th>
+                        <th scope="col" class="min-w-[12rem]">Catatan</th>
                         <th scope="col">Status</th>
                         <th scope="col" class="min-w-[14.25rem]">Tindakan</th>
                     </tr>
@@ -46,6 +47,7 @@
                                 <x-reservation-time :starts-at="$reservation->starts_at" :ends-at="$reservation->ends_at" />
                             </td>
                             <td class="tabular-nums">{{ $reservation->party_size }}</td>
+                            <td class="whitespace-pre-line wrap-anywhere">{{ $reservation->catatan ?? '-' }}</td>
                             <td>
                                 <div class="[&_span]:inline-flex [&_span]:rounded-xl [&_span]:px-3 [&_span]:py-1.5 [&_span]:text-sm">
                                     <x-review-status :status="$reservation->status" />

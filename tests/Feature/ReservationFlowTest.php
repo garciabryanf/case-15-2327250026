@@ -191,6 +191,29 @@ class ReservationFlowTest extends TestCase
         $this->assertSame('pending', $pending->fresh()->status);
     }
 
+    public function test_a_customer_note_is_optional_and_shown_to_the_admin(): void
+    {
+        $table = $this->createTable();
+        $customer = $this->createCustomer('customer@example.test');
+        $admin = User::factory()->create(['role' => 'admin', 'approval_status' => 'approved']);
+
+        $this->actingAs($customer)
+            ->post(route('reservations.store'), $this->reservationInput($table, ['catatan' => 'Dekat jendela <b>']))
+            ->assertSessionHasNoErrors();
+        $this->post(route('reservations.store'), $this->reservationInput($table, ['start_time' => '13:00', 'catatan' => '']))
+            ->assertSessionHasNoErrors();
+        $this->post(route('reservations.store'), $this->reservationInput($table, ['start_time' => '15:00', 'catatan' => str_repeat('a', 501)]))
+            ->assertSessionHasErrors('catatan');
+
+        $this->assertDatabaseCount('reservations', 2);
+        $this->assertDatabaseHas('reservations', ['catatan' => 'Dekat jendela <b>']);
+        $this->assertDatabaseHas('reservations', ['catatan' => null]);
+
+        $this->actingAs($admin)->get(route('admin.reservations.index'))
+            ->assertOk()
+            ->assertSee('Dekat jendela <b>');
+    }
+
     private function createTable(string $code = 'M01'): CafeTable
     {
         return CafeTable::create(['code' => $code, 'capacity' => 4, 'is_active' => true]);
